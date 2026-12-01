@@ -1,6 +1,7 @@
 package gui;
 
 import com.kosherjava.zmanim.hebrewcalendar.HebrewDateFormatter;
+import com.kosherjava.zmanim.hebrewcalendar.JewishCalendar;
 import interfaces.QuarterDayObserver;
 import interfaces.TimeObserver;
 import main.ClockBrain;
@@ -14,6 +15,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.time.Duration;
 import java.time.ZonedDateTime;
+import java.util.Calendar;
 
 public class HalachicClockPanel implements TimeObserver, QuarterDayObserver
 {
@@ -32,6 +34,9 @@ public class HalachicClockPanel implements TimeObserver, QuarterDayObserver
     {
         this.clock = ClockBrain.getInstance();
         this.panel = child;
+
+        // set date to output in hebrew
+        hdf.setHebrewFormat(true);
 
         createHalachicClock();
         // toggle date portion
@@ -97,7 +102,7 @@ public class HalachicClockPanel implements TimeObserver, QuarterDayObserver
         panel.add(standPanel, gbc);
 
         // Day-date label
-        dayDate.setText("Temporary text");
+        updateDateDisplay();
         // add to clock
         gbc.gridx = 0; gbc.gridy = 3;
         panel.add(dayDate, gbc);
@@ -134,7 +139,21 @@ public class HalachicClockPanel implements TimeObserver, QuarterDayObserver
 
     public void updateDateDisplay()
     {
+        // check if during night period
+        boolean night = clock.getCurrentDateTime().isAfter(clock.getSolarTimes().getSunset());
 
+        JewishCalendar jc = new JewishCalendar();
+        jc.setDate(clock.getCurrentDateTime().toLocalDate());
+        if (night)
+            jc.forward(Calendar.DATE, 1);
+
+        StringBuilder text = new StringBuilder();
+        if (night) text.append("ליל ");
+        text.append(hdf.formatHebrewNumber(jc.getJewishDayOfMonth()));
+        text.append(" ");
+        text.append(hdf.formatMonth(jc));
+
+        dayDate.setText(text.toString());
     }
 
     /**
