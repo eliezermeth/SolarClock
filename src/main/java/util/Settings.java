@@ -8,6 +8,7 @@ import util.enums.ViewMode;
 import java.awt.*;
 import java.nio.file.Path;
 import java.time.LocalTime;
+import util.geo.LocationManager;
 
 public class Settings
 {
@@ -93,7 +94,7 @@ public class Settings
     /** {@link Path} to config file containing zmanim settings; used by {@link ZmanOptionsConfigManager}. */
     public static Path zmanConfigFile = Path.of("src/util/ZmanimOptions");
 
-    /** {@link Path} to config file containing saved locations; used by {@link util.geo.LocationManager}. */
+    /** {@link Path} to config file containing saved locations; used by {@link LocationManager}. */
     public static Path locationsConfigFile = Path.of("src/util/geo/locations.yaml");
 
 }

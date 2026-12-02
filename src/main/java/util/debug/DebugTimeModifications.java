@@ -1,5 +1,6 @@
 package util.debug;
 
+import main.VirtualClock;
 import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -15,7 +16,7 @@ public class DebugTimeModifications
     public static boolean DEBUG = false;
 
     /**
-     * Allows the {@link main.VirtualClock} to be initialized to a specific {@link ZonedDateTime}.
+     * Allows the {@link VirtualClock} to be initialized to a specific {@link ZonedDateTime}.
      */
     public static DebugOption<ZonedDateTime> ZdtOffset =
             new DebugOption<>(false,
@@ -26,7 +27,7 @@ public class DebugTimeModifications
                     ))
             {
                 /**
-                 * Retrieve the {@link ZonedDateTime} the {@link main.VirtualClock} should be offset to.  If the return is
+                 * Retrieve the {@link ZonedDateTime} the {@link VirtualClock} should be offset to.  If the return is
                  * {@code null}, use {@link ZonedDateTime#now()} for the current time.
                  * @return {@code null} or {@link ZonedDateTime}
                  */
@@ -49,7 +50,7 @@ public class DebugTimeModifications
             };
 
     /**
-     * Allows the {@link main.VirtualClock} to be initialized a specified {@link Duration} off of
+     * Allows the {@link VirtualClock} to be initialized a specified {@link Duration} off of
      * {@link ZonedDateTime#now()}.
      */
     public static DebugOption<Duration> TimeOffset =
@@ -57,7 +58,7 @@ public class DebugTimeModifications
                     Duration.ofDays(0).plusHours(0).plusMinutes(0).plusSeconds(0))
             {
                 /**
-                 * Retrieve the {@link Duration} the {@link main.VirtualClock} should be offset from.
+                 * Retrieve the {@link Duration} the {@link VirtualClock} should be offset from.
                  * {@link ZonedDateTime#now()}.  If the return is {@code null}, no offset should be applied.
                  * @return {@code null} or {@link Duration}
                  */

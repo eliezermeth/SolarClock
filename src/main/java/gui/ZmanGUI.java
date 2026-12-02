@@ -1,19 +1,6 @@
 package gui;
 
-import com.kosherjava.zmanim.ComplexZmanimCalendar;
-import com.kosherjava.zmanim.util.GeoLocation;
-import interfaces.EqualViewOption;
 import util.*;
-import util.enums.Terminator;
-import util.enums.ViewMode;
-
-import javax.swing.*;
-import java.awt.*;
-import java.time.LocalTime;
-import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.TimeZone;
 
 /**
  * General window.  Holds information used by all.

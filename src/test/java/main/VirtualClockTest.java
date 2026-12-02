@@ -1,10 +1,10 @@
 package main;
 
+import util.debug.DebugOption;
+import util.debug.DebugTimeModifications;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import util.debug.DebugOption;
-import util.debug.DebugTimeModifications;
 
 import java.time.*;
 

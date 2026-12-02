@@ -2,4 +2,4 @@
 /out/
 
 # User-specified location database
-/src/util/geo/locations.yaml
+/src/main/java/util/geo/locations.yaml

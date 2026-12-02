@@ -1,23 +1,16 @@
 package main;
 
 import com.kosherjava.zmanim.ComplexZmanimCalendar;
-import com.kosherjava.zmanim.util.GeoLocation;
+
 import gui.AnalogClockPanel;
 import gui.DigitalClockPanel;
 import gui.GridRegionPanel;
-import interfaces.EqualViewOption;
+
 import util.*;
 
 import javax.swing.*;
 import java.awt.*;
 import java.lang.reflect.InvocationTargetException;
-import java.time.Duration;
-import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.TimeZone;
 
 /**
  * Central hub.
