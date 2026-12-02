@@ -2,6 +2,7 @@ package util.geo;
 
 import org.yaml.snakeyaml.DumperOptions;
 import org.yaml.snakeyaml.Yaml;
+import util.Settings;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,15 +23,63 @@ public class LocationManager
     private final Path file;
 
     /**
-     * Creates a LocationManager using the specified data file.
+     * Creates a {@link LocationManager} using the file listed at {@link Settings#locationsConfigFile}, or a backup
+     * example file if the primary is missing.
+     * @throws IOException if nether primary nor example file can be found
+     */
+    public LocationManager() throws IOException
+    {
+        this(Settings.locationsConfigFile, true);
+    }
+
+    /**
+     * Creates a {@link LocationManager} using the specified data file, or a backup example file if the primary is
+     * missing.
      *
      * @param file location of data file
-     * @throws IOException if the file cannot be read
+     * @throws IOException if neither file nor backup can be found
      */
     public LocationManager(Path file) throws IOException
     {
+        this(file, true);
+    }
+
+    /**
+     * Creates a {@link LocationManager} using a specified data file, with the option to load a backup example file if
+     * the primary is missing.
+     *
+     * @param file location of data file
+     * @param createFromExampleIfMissing if the backup location file should be used if primary fails
+     * @throws IOException if neither file can be found
+     */
+    public LocationManager(Path file, boolean createFromExampleIfMissing) throws IOException
+    {
         this.file = file;
+
+        if (createFromExampleIfMissing)
+            initializeDefaultFile(file);
+
         load();
+    }
+
+    /**
+     * Attempt to confirm primary locations file; if nonexistant, attempt to load examples file.
+     * @throws IOException If neither file was found.
+     */
+    private void initializeDefaultFile(Path file) throws IOException
+    {
+        if (Files.exists(file)) return;
+
+        Path parent = file.getParent();
+        if (parent != null)
+            Files.createDirectories(parent);
+
+        try (InputStream input = getClass().getResourceAsStream("locations.example.yaml")) {
+            if(input == null)
+                throw new IOException("Could not find primary file or locations.example.yaml");
+
+            Files.copy(input, file);
+        }
     }
 
     /**

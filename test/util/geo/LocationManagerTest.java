@@ -13,6 +13,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LocationManagerTest
 {
+    // TEST RUNS ONLY USING CONSTRUCTOR WHERE NO BACKUP FILE IS PERMITTED -- DOES NOT TEST BACKUP
+
     private Path testFile;
     private LocationManager manager;
 
@@ -44,7 +46,7 @@ class LocationManagerTest
 
         Files.deleteIfExists(testFile);
 
-        manager = new LocationManager(testFile);
+        manager = new LocationManager(testFile, false);
     }
 
     @AfterEach
