@@ -28,7 +28,7 @@ public class HalachicClockPanel implements TimeObserver, QuarterDayObserver
     private final JLabel dayDate = new JLabel(); // holds Hebrew date
 
     private TimeConverter timeConverter = null;
-    private HebrewDateFormatter hdf = new HebrewDateFormatter();
+    private final HebrewDateFormatter hdf = new HebrewDateFormatter();
 
     public HalachicClockPanel(JPanel child)
     {
