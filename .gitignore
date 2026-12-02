@@ -1,2 +1,5 @@
 # Project exclude paths
 /out/
+
+# User-specified location database
+/src/util/geo/locations.yaml
