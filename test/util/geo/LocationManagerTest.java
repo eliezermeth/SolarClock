@@ -13,8 +13,6 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class LocationManagerTest
 {
-    // TEST RUNS ONLY USING CONSTRUCTOR WHERE NO BACKUP FILE IS PERMITTED -- DOES NOT TEST BACKUP
-
     private Path testFile;
     private LocationManager manager;
 
@@ -306,7 +304,7 @@ class LocationManagerTest
         try
         {
             LocationManager nestedManager =
-                    new LocationManager(nestedFile);
+                    new LocationManager(nestedFile, false);
 
             nestedManager.addLocation(HOME);
             nestedManager.save();
@@ -437,6 +435,72 @@ class LocationManagerTest
                         locations
                 )
         );
+    }
+
+    @Test
+    void createsFileFromExampleWhenMissing() throws IOException
+    {
+        LocationManager initializedManager = new LocationManager(testFile, true);
+
+        assertTrue(Files.exists(testFile));
+        assertTrue(initializedManager.size() > 0);
+
+        assertNotNull(initializedManager.getLocation("Jerusalem, Israel"));
+    }
+
+    @Test
+    void existingFileIsNotOverwritten() throws IOException
+    {
+        String originalContent = """
+                locations:
+                  - name: Test Location
+                    latitude: 10.0
+                    longitude: 20.0
+                    elevation: null
+                    elevationLocked: false
+                    timezone: UTC
+                """;
+
+        Files.writeString(testFile, originalContent);
+
+        LocationManager initializedManager = new LocationManager(testFile, true);
+
+        assertNotNull(originalContent, Files.readString(testFile));
+
+        assertEquals(1, initializedManager.size());
+        assertNotNull(initializedManager.getLocation("Test Location"));
+    }
+
+    @Test
+    void createsParentDirectoriesWhenInitializing() throws IOException
+    {
+        Path nestedDirectory = testFile.getParent()
+                .resolve("initialization-test");
+
+        Path nestedFile = nestedDirectory.resolve("locations.yaml");
+
+        try {
+            LocationManager initializedManager =
+                    new LocationManager(nestedFile, true);
+
+            assertTrue(Files.isDirectory(nestedDirectory));
+            assertTrue(Files.exists(nestedFile));
+            assertTrue(initializedManager.size() > 0);
+        } finally {
+            Files.deleteIfExists(nestedFile);
+            Files.deleteIfExists(nestedDirectory);
+        }
+    }
+
+    @Test
+    void throwsExceptionWhenExampleResourceIsMissing()
+    {
+        assertThrows(
+                IOException.class,
+                () -> LocationManager.copyExampleFile(testFile, null)
+        );
+
+        assertFalse(Files.exists(testFile));
     }
 
     /**

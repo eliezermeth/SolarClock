@@ -18,7 +18,7 @@ import java.util.*;
  */
 public class LocationManager
 {
-    private static Map<String, GeoData> locations = new LinkedHashMap<>();
+    private Map<String, GeoData> locations = new LinkedHashMap<>();
 
     private final Path file;
 
@@ -74,10 +74,24 @@ public class LocationManager
         if (parent != null)
             Files.createDirectories(parent);
 
-        try (InputStream input = getClass().getResourceAsStream("locations.example.yaml")) {
-            if(input == null)
-                throw new IOException("Could not find primary file or locations.example.yaml");
+        InputStream input = LocationManager.class.getResourceAsStream("locations.example.yaml");
 
+        copyExampleFile(file, input);
+    }
+
+    /**
+     * Copies the example locations data into the specified file
+     *
+     * @param file the destination file to which the example data will be copied
+     * @param input the input stream containing the example locations data
+     * @throws IOException if the input stream is null or an I/O error occurs
+     */
+    static void copyExampleFile(Path file, InputStream input) throws IOException
+    {
+        if (input == null)
+            throw new IOException("Could not find locations.example.yaml");
+
+        try (input) {
             Files.copy(input, file);
         }
     }
