@@ -16,6 +16,7 @@
 
         <junit.version>5.11.4</junit.version>
         <jackson.version>2.23.0</jackson.version>
+        <mockito.version>5.25.0</mockito.version>
     </properties>
 
     <dependencies>
@@ -62,6 +63,14 @@
             <groupId>com.fasterxml.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- Mockito for unit testing -->
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-junit-jupiter</artifactId>
+            <version>${mockito.version}</version>
+            <scope>test</scope>
         </dependency>
 
     </dependencies>

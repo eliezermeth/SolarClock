@@ -66,6 +66,8 @@ Settings.DISTINCT_TWILIGHT in AnalogClockPanel
 
 Enable SolarTimes to grab and calculate with elevation.
 
+CURRENT TIME HAND IS NOW INCORRECT.
+
 gui.ZmanClockGUI:
 - Class Javadoc:
     - update terms used

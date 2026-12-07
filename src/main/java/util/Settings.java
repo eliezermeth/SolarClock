@@ -61,7 +61,7 @@ public class Settings
     /** If the twilights should be distinct color sections, or have a continuous gradient to appear as one period. */
     public static boolean DISTINCT_TWILIGHT = false;
     /** If the current time hand should be drawn. */
-    public static boolean CURRENT_TIME_HAND_ENABLED = false;
+    public static boolean CURRENT_TIME_HAND_ENABLED = true;
 
     // ------------------------------------------------------------------
     // Digital clock settings
@@ -92,9 +92,9 @@ public class Settings
     public static Elevation ELEVATION = Elevation.SEA_LEVEL;
 
     /** {@link Path} to config file containing zmanim settings; used by {@link ZmanOptionsConfigManager}. */
-    public static Path zmanConfigFile = Path.of("src/util/ZmanimOptions");
+    public static Path zmanConfigFile = Path.of("src/main/java/util/ZmanimOptions");
 
     /** {@link Path} to config file containing saved locations; used by {@link LocationManager}. */
-    public static Path locationsConfigFile = Path.of("src/util/geo/locations.yaml");
+    public static Path locationsConfigFile = Path.of("src/main/javautil/geo/locations.yaml");
 
 }
