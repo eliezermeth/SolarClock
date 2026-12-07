@@ -17,6 +17,8 @@
         <junit.version>5.11.4</junit.version>
         <jackson.version>2.23.0</jackson.version>
         <mockito.version>5.25.0</mockito.version>
+
+        <argLine/>
     </properties>
 
     <dependencies>
@@ -85,11 +87,28 @@
                 <version>3.13.0</version>
             </plugin>
 
+            <!-- Make dependency paths available as Maven properties -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>properties</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
             <!-- JUnit 5 test runner -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.2</version>
+                <configuration>
+                    <!--suppress UnresolvedMavenProperty -->
+                    <argLine>@{argLine} -javaagent:${org.mockito:mockito-core:jar}</argLine>
+                </configuration>
             </plugin>
 
         </plugins>
