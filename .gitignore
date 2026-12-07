@@ -1,5 +1,12 @@
 # Project exclude paths
 /out/
 
+# Maven
+target/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
 # User-specified location database
 /src/main/java/util/geo/locations.yaml
