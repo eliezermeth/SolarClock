@@ -68,6 +68,8 @@ Enable SolarTimes to grab and calculate with elevation.
 
 CURRENT TIME HAND IS NOW INCORRECT.
 
+Fully integrate GPS & elevation services into LocationManager.
+
 gui.ZmanClockGUI:
 - Class Javadoc:
     - update terms used

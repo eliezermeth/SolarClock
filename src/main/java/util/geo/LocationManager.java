@@ -63,7 +63,7 @@ public class LocationManager
     }
 
     /**
-     * Attempt to confirm primary locations file; if nonexistant, attempt to load examples file.
+     * Attempt to confirm primary locations file; if nonexistent, attempt to load examples file.
      * @throws IOException If neither file was found.
      */
     private void initializeDefaultFile(Path file) throws IOException
@@ -352,5 +352,93 @@ public class LocationManager
             }
         }
         return dp[len1][len2];
+    }
+
+    // ---------------------------------------------------------------------------------
+    // Elevation methods
+    // ---------------------------------------------------------------------------------
+
+    /**
+     * Updates the elevation of a single location.
+     *
+     * @param location location to update
+     * @param elevationService service used to retrieve the elevation
+     * @return the updated elevation, or existing elevation if locked
+     * @throws IOException
+     * @throws InterruptedException
+     */
+    public Double updateElevation(GeoData location, ElevationService elevationService)
+            throws IOException, InterruptedException
+    {
+        if (location == null)
+            throw new IllegalArgumentException("Location cannot be null.");
+
+        return updateElevation(List.of(location), elevationService).getFirst();
+    }
+
+    /**
+     * Updates the elevations of the supplied locations.
+     *
+     * <p>Locked locations are skipped and retain their existing elevations.  Results are returned in the same
+     * order as the supplied locations.</p>
+     *
+     * @param locations locations to update
+     * @param elevationService service used to retrieve the elevation
+     * @return elevations corresponding to the supplied locations
+     * @throws IOException
+     * @throws InterruptedException
+     */
+    public List<Double> updateElevation(List<GeoData> locations, ElevationService elevationService)
+            throws IOException, InterruptedException
+    {
+        if (locations == null)
+            throw new IllegalArgumentException("Location list cannot be null.");
+        if (elevationService == null)
+            throw new IllegalArgumentException("Elevation service cannot be null.");
+
+        List<Double> results = new ArrayList<>(locations.size());
+        List<GeoCoordinates> coordinates = new ArrayList<>();
+
+        // preserve original order, including locked locations
+        for (GeoData location : locations)
+        {
+            if (location == null)
+                throw new IllegalArgumentException("Location list cannot contain null entries.");
+
+            results.add(location.getElevation());
+
+            if (!location.isElevationLocked())
+                coordinates.add(new GeoCoordinates(location.getLatitude(), location.getLongitude()));
+        }
+
+        // if list empty or all locations locked, nothing to retrieve from service
+        if (coordinates.isEmpty())
+            return results;
+
+        List<Double> elevations = elevationService.getElevations(coordinates);
+
+        if (elevations == null || elevations.size() != coordinates.size())
+            throw new IOException("Elevation service returned an unexpected number of elevations.");
+
+        // validate all results before changing any GeoData objects
+        for (Double elevation : elevations)
+            if (elevation == null || !Double.isFinite(elevation))
+                throw new IOException("Elevation service returned invalid elevation data.");
+
+        // update unlocked locations
+        int elevationIndex = 0;
+        for (int i = 0; i < locations.size(); i++)
+        {
+            GeoData location = locations.get(i);
+
+            if (!location.isElevationLocked())
+            {
+                Double elevation = elevations.get(elevationIndex++);
+                results.set(i, elevation);
+                location.setElevation(elevation);
+            }
+        }
+
+        return results;
     }
 }
