@@ -565,7 +565,7 @@ class LocationManagerTest
     }
 
     /**
-     * Compares all fields of two NewGeoData objects.
+     * Compares all fields of two GeoData objects.
      */
     private void assertGeoDataEquals(GeoData expected, GeoData actual)
     {
