@@ -95,6 +95,6 @@ public class Settings
     public static Path zmanConfigFile = Path.of("src/main/java/util/ZmanimOptions");
 
     /** {@link Path} to config file containing saved locations; used by {@link LocationManager}. */
-    public static Path locationsConfigFile = Path.of("src/main/javautil/geo/locations.yaml");
+    public static Path locationsConfigFile = Path.of("src/main/java/util/geo/locations.yaml");
 
 }
