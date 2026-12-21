@@ -232,7 +232,6 @@ public class AnalogClockPanel extends JPanel implements TimeObserver, EqualViewO
         cachedSolarSegments = list;
     }
 
-
     /**
      * Draw the gradient arcs for the different solar sections (days, nights, and twilights), and cover the gaps between
      * the different arc sections.
