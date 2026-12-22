@@ -1,6 +1,7 @@
 package util.debug;
 
 import main.VirtualClock;
+import util.geo.GeoData;
 import java.time.Duration;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -13,13 +14,50 @@ public class DebugTimeModifications
     /**
      * Controls this entire class; if {@code false}, unlikely for other elements to work
      */
-    public static boolean DEBUG = true;
+    public static boolean DEBUG = false;
+
+    /**
+     * Allows the {@link VirtualClock} to be initialized to a specific {@link GeoData} location.  Useful as a constant
+     * for running tests.
+     */
+    public static DebugOption<GeoData> DebugLocation =
+            new DebugOption<>(false,
+                    new GeoData(
+                            "Debug Location (Jerusalem)",
+                            31.776748956656522, 35.234193015943276,
+                            739.96,  false,
+                            "Asia/Jerusalem"
+                    ))
+            {
+                /**
+                 * Retrieve the {@link GeoData} of the location the {@link VirtualClock} should be set to.
+                 * @return {@link GeoData}; default Jerusalem, Israel
+                 */
+                @Override
+                public GeoData get()
+                {
+                    return super.get();
+                }
+
+                /**
+                 * Set the value of the debug option.
+                 * <br><br>
+                 * <b>CAUTION:</b> As the {@link DebugTimeModifications#DebugLocation} may be used as a constant for other
+                 * parameters, changing this value may cause various code/tests to break.
+                 * @param value {@link GeoData} of the new location
+                 */
+                @Override
+                public void set(GeoData value)
+                {
+                    super.set(value);
+                }
+            };
 
     /**
      * Allows the {@link VirtualClock} to be initialized to a specific {@link ZonedDateTime}.
      */
     public static DebugOption<ZonedDateTime> ZdtOffset =
-            new DebugOption<>(true,
+            new DebugOption<>(false,
                     ZonedDateTime.of(
                             2026, 9, 11,
                             12, 0, 0, 0,
