@@ -13,13 +13,13 @@ public class DebugTimeModifications
     /**
      * Controls this entire class; if {@code false}, unlikely for other elements to work
      */
-    public static boolean DEBUG = false;
+    public static boolean DEBUG = true;
 
     /**
      * Allows the {@link VirtualClock} to be initialized to a specific {@link ZonedDateTime}.
      */
     public static DebugOption<ZonedDateTime> ZdtOffset =
-            new DebugOption<>(false,
+            new DebugOption<>(true,
                     ZonedDateTime.of(
                             2026, 9, 11,
                             12, 0, 0, 0,

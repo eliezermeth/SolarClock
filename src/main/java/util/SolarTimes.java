@@ -115,7 +115,7 @@ public class SolarTimes
         EnumSet<Zman> permitted = EnumSet.of(Zman.SUNRISE, Zman.MIDDAY, Zman.SUNSET, Zman.SOLAR_MIDNIGHT);
         if (!permitted.contains(event.getZman()))
             throw new IllegalArgumentException("Expected sunrise, midday, sunset, or solar midnight event.");
-        if (zone != event.getTime().getZone())
+        if (!zone.equals(event.getTime().getZone()))
             throw new IllegalArgumentException("ZoneId of ClockEvent does not match calendar.");
 
         ZonedDateTime time = event.getTime();

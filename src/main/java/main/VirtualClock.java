@@ -47,7 +47,7 @@ public class VirtualClock
              * TODO check if this can create conflicts if other places have the ZonedDateTime set in another zone
              */
             if (DebugTimeModifications.ZdtOffset.isEnabled())
-                initialTime = DebugTimeModifications.ZdtOffset.get();
+                initialTime = DebugTimeModifications.ZdtOffset.get().withZoneSameInstant(zoneId);
             else if (DebugTimeModifications.TimeOffset.isEnabled())
                 initialTime = initialTime.plus(DebugTimeModifications.TimeOffset.get());
         }
