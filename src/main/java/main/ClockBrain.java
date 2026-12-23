@@ -11,6 +11,7 @@ import util.Constant;
 import util.Settings;
 import util.SolarTimes;
 import util.*;
+import util.debug.DebugTimeModifications;
 import util.enums.QuarterDayMark;
 import util.enums.Zman;
 import util.geo.LocationManager;
@@ -54,15 +55,23 @@ public final class ClockBrain implements ZmanEventObserver
     private ClockBrain()
     {
         // set up clock
-        LocationManager lm = null;
-        try {
-            lm = new LocationManager(Settings.locationsConfigFile);
-        } catch (IOException e) {
-            System.out.println("Unable to read file " + Settings.locationsConfigFile);
-            e.printStackTrace();
-            System.exit(1);
+        GeoData location;
+        if (DebugTimeModifications.DEBUG && DebugTimeModifications.DebugLocation.isEnabled())
+            location = DebugTimeModifications.DebugLocation.get();
+        else
+        {
+            LocationManager lm = null;
+
+            try {
+                lm = new LocationManager(Settings.locationsConfigFile);
+            } catch (IOException e) {
+                System.out.println("Unable to read file " + Settings.locationsConfigFile);
+                e.printStackTrace();
+                System.exit(1);
+            }
+
+            location = lm.getLocation(Settings.location);
         }
-        GeoData location = lm.getLocation(Settings.location);
 
         this.czc = new ComplexZmanimCalendar(new GeoLocation(
                 location.getName(), location.getLatitude(), location.getLongitude(),
