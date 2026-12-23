@@ -9,18 +9,18 @@ import java.time.ZonedDateTime;
 /**
  * Debugging options to be used when testing items; no other use.
  */
-public class DebugTimeModifications
+public class Debug
 {
     /**
      * Controls this entire class; if {@code false}, unlikely for other elements to work
      */
-    public static boolean DEBUG = false;
+    public static boolean isEnabled = false;
 
     /**
      * Allows the {@link VirtualClock} to be initialized to a specific {@link GeoData} location.  Useful as a constant
      * for running tests.
      */
-    public static DebugOption<GeoData> DebugLocation =
+    public static DebugOption<GeoData> Location =
             new DebugOption<>(false,
                     new GeoData(
                             "Debug Location (Jerusalem)",
@@ -42,7 +42,7 @@ public class DebugTimeModifications
                 /**
                  * Set the value of the debug option.
                  * <br><br>
-                 * <b>CAUTION:</b> As the {@link DebugTimeModifications#DebugLocation} may be used as a constant for other
+                 * <b>CAUTION:</b> As the {@link Debug#Location} may be used as a constant for other
                  * parameters, changing this value may cause various code/tests to break.
                  * @param value {@link GeoData} of the new location
                  */

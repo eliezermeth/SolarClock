@@ -1,7 +1,7 @@
 package main;
 
 import util.debug.DebugOption;
-import util.debug.DebugTimeModifications;
+import util.debug.Debug;
 import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -33,15 +33,15 @@ class VirtualClockTest
     Object[] baseIncrement = new Object[] { false, Duration.ofHours(1) };
 
     DebugOption[] debugPointers = new DebugOption[] {
-            DebugTimeModifications.ZdtOffset, DebugTimeModifications.TimeOffset,
-            DebugTimeModifications.Speed, DebugTimeModifications.Increment };
+            Debug.ZdtOffset, Debug.TimeOffset,
+            Debug.Speed, Debug.Increment };
     Object[] baseValues = new Object[] { baseZdt, baseTimeOffset, baseSpeed, baseIncrement};
 
     // before each test, reset DebugTimeModifications to known values
     @BeforeEach
     void setUp()
     {
-        DebugTimeModifications.DEBUG = baseDebugState;
+        Debug.isEnabled = baseDebugState;
 
         for (int i = 0; i < debugPointers.length; i++)
         {
@@ -56,8 +56,8 @@ class VirtualClockTest
         // test different constructors
 
         // basic / run = true
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         VirtualClock vc = new VirtualClock(zoneId, true);
         ZonedDateTime t1 = vc.now();
         Thread.sleep(10); // any delay
@@ -66,8 +66,8 @@ class VirtualClockTest
 
         // run = false
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         vc = new VirtualClock(zoneId, false);
         t1 = vc.now();
         Thread.sleep(10); // any delay
@@ -85,23 +85,23 @@ class VirtualClockTest
 
         // ZdtOffset enabled, TimeOffset disabled
         setUp(); // reset
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertZdtEquals((ZonedDateTime) baseZdt[1], vc.now(), DECISECOND);
 
         // TimeOffset enabled, ZdtOffset disabled
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.TimeOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.TimeOffset.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertZdtEquals(ZonedDateTime.now(zoneId).plus((Duration) baseTimeOffset[1]), vc.now(), DECISECOND);
 
         // ZdtOffset and TimeOffset enabled; only ZdtOffset should be applied
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
-        DebugTimeModifications.TimeOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
+        Debug.TimeOffset.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertZdtEquals((ZonedDateTime) baseZdt[1], vc.now(), DECISECOND);
 
@@ -115,8 +115,8 @@ class VirtualClockTest
 
         // check time speed
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.Speed.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.Speed.setEnabled(true);
         int speed = ((Double) baseSpeed[1]).intValue();
         vc = new VirtualClock(zoneId);
         start = vc.now();
@@ -131,9 +131,9 @@ class VirtualClockTest
         ZonedDateTime currentTime = (ZonedDateTime) baseZdt[1];
         Duration increment = (Duration) baseIncrement[1];
 
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
-        DebugTimeModifications.Increment.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
+        Debug.Increment.setEnabled(true);
 
         VirtualClock vc = new VirtualClock(zoneId, false);
         assertZdtEquals(currentTime, vc.now(), DECISECOND);
@@ -148,8 +148,8 @@ class VirtualClockTest
 
         // test when it should do nothing
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         currentTime = (ZonedDateTime) baseZdt[1];
         // increment = false (null)
         vc = new VirtualClock(zoneId, false);
@@ -167,8 +167,8 @@ class VirtualClockTest
                 t3 = Duration.ofSeconds(5);
         ZonedDateTime startTime = (ZonedDateTime) baseZdt[1];
 
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         VirtualClock vc = new VirtualClock(zoneId, false);
         // paused so easier to test, and run with a specific ZdtOffset to begin with known value
 
@@ -191,16 +191,16 @@ class VirtualClockTest
                 <= DECISECOND.toNanos());
 
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertTrue(Duration.between(((ZonedDateTime) baseZdt[1]).toLocalTime(),
                 vc.getLocalTime()).abs().toNanos()
                 <= DECISECOND.toNanos());
 
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.TimeOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.TimeOffset.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertTrue(Duration.between(LocalTime.now().plus((Duration) baseTimeOffset[1]),
                 vc.getLocalTime()).abs().toNanos()
@@ -215,16 +215,16 @@ class VirtualClockTest
         assertEquals(LocalDate.now(zoneId), vc.getLocalDate());
 
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.ZdtOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.ZdtOffset.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertEquals(((ZonedDateTime) baseZdt[1]).toLocalDate(), vc.getLocalDate());
 
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.TimeOffset.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.TimeOffset.setEnabled(true);
         Duration customOffset = Duration.ofDays(3).plusMinutes(15);
-        DebugTimeModifications.TimeOffset.set(customOffset);
+        Debug.TimeOffset.set(customOffset);
         vc = new VirtualClock(zoneId);
         assertEquals(LocalDateTime.now(zoneId).plus(customOffset).toLocalDate(), vc.getLocalDate());
     }
@@ -253,15 +253,15 @@ class VirtualClockTest
 
         // check debug speed is set
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.Speed.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.Speed.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertEquals((Double) baseSpeed[1], vc.getSpeed());
 
         // check debug speed is set when clock is paused at start
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.Speed.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.Speed.setEnabled(true);
         vc = new VirtualClock(zoneId, false);
         assertEquals(0, vc.getSpeed());
         vc.resume();
@@ -286,14 +286,14 @@ class VirtualClockTest
         assertEquals(1, vc.getSavedSpeed());
 
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.Speed.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.Speed.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertEquals((Double) baseSpeed[1], vc.getSavedSpeed());
 
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.Speed.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.Speed.setEnabled(true);
         vc = new VirtualClock(zoneId, false);
         assertEquals(2, vc.getSavedSpeed());
         vc.resume();
@@ -312,7 +312,7 @@ class VirtualClockTest
 
         // debug = false but increment = true
         setUp();
-        DebugTimeModifications.Increment.setEnabled(true);
+        Debug.Increment.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertNull(vc.getIncrement());
         vc.setIncrement(inc);
@@ -320,8 +320,8 @@ class VirtualClockTest
 
         // debug = true; increment = true
         setUp();
-        DebugTimeModifications.DEBUG = true;
-        DebugTimeModifications.Increment.setEnabled(true);
+        Debug.isEnabled = true;
+        Debug.Increment.setEnabled(true);
         vc = new VirtualClock(zoneId);
         assertEquals(baseIncrement[1], vc.getIncrement());
     }

@@ -1,6 +1,6 @@
 package main;
 
-import util.debug.DebugTimeModifications;
+import util.debug.Debug;
 
 import java.time.*;
 import java.time.temporal.TemporalAmount;
@@ -38,7 +38,7 @@ public class VirtualClock
         ZonedDateTime initialTime = ZonedDateTime.now(zoneId);
 
         // for debugging
-        if (DebugTimeModifications.DEBUG)
+        if (Debug.isEnabled)
         {
             /*
              * ZdtOffset has precedence over TimeOffset.
@@ -46,24 +46,24 @@ public class VirtualClock
              * ZdtOffset establishes the complete initial ZonedDateTime, including its zone/offset.
              * TODO check if this can create conflicts if other places have the ZonedDateTime set in another zone
              */
-            if (DebugTimeModifications.ZdtOffset.isEnabled())
-                initialTime = DebugTimeModifications.ZdtOffset.get().withZoneSameInstant(zoneId);
-            else if (DebugTimeModifications.TimeOffset.isEnabled())
-                initialTime = initialTime.plus(DebugTimeModifications.TimeOffset.get());
+            if (Debug.ZdtOffset.isEnabled())
+                initialTime = Debug.ZdtOffset.get().withZoneSameInstant(zoneId);
+            else if (Debug.TimeOffset.isEnabled())
+                initialTime = initialTime.plus(Debug.TimeOffset.get());
         }
 
         setTime(initialTime);
 
         // split from previous section to set time before modifying speed
-        if (DebugTimeModifications.DEBUG)
+        if (Debug.isEnabled)
         {
             /*
              * Increment has precedence over Speed.
              */
-            if (DebugTimeModifications.Increment.isEnabled())
-                setIncrement(DebugTimeModifications.Increment.get());
-            else if (DebugTimeModifications.Speed.isEnabled())
-                setSpeed(DebugTimeModifications.Speed.get());
+            if (Debug.Increment.isEnabled())
+                setIncrement(Debug.Increment.get());
+            else if (Debug.Speed.isEnabled())
+                setSpeed(Debug.Speed.get());
         }
 
         if (!run) speed = 0; // manually set to avoid time lag when calling pause()

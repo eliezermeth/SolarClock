@@ -10,8 +10,7 @@ import interfaces.ZmanEventObserver;
 import util.Constant;
 import util.Settings;
 import util.SolarTimes;
-import util.*;
-import util.debug.DebugTimeModifications;
+import util.debug.Debug;
 import util.enums.QuarterDayMark;
 import util.enums.Zman;
 import util.geo.LocationManager;
@@ -56,8 +55,8 @@ public final class ClockBrain implements ZmanEventObserver
     {
         // set up clock
         GeoData location;
-        if (DebugTimeModifications.DEBUG && DebugTimeModifications.DebugLocation.isEnabled())
-            location = DebugTimeModifications.DebugLocation.get();
+        if (Debug.isEnabled && Debug.Location.isEnabled())
+            location = Debug.Location.get();
         else
         {
             LocationManager lm = null;
